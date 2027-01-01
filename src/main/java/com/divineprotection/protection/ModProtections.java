@@ -1,0 +1,51 @@
+package com.divineprotection.protection;
+
+import com.divineprotection.DivineProtectionMod;
+import net.minecraft.core.Registry;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+/**
+ * The central registry. To add a protection, register it here and add its two language keys.
+ * Addons can register their own through a DeferredRegister for {@link #REGISTRY_KEY}.
+ */
+public final class ModProtections {
+    public static final ResourceKey<Registry<DivineProtection>> REGISTRY_KEY = ResourceKey.createRegistryKey(
+            ResourceLocation.fromNamespaceAndPath(DivineProtectionMod.MOD_ID, "protections"));
+
+    public static final DeferredRegister<DivineProtection> PROTECTIONS =
+            DeferredRegister.create(REGISTRY_KEY, DivineProtectionMod.MOD_ID);
+
+    public static final Registry<DivineProtection> REGISTRY =
+            PROTECTIONS.makeRegistry(builder -> builder.sync(true));
+
+    public static final DeferredHolder<DivineProtection, DivineProtection> SWORD_SAINT =
+            register("sword_saint", ProtectionRarity.LEGENDARY, ProtectionOrigin.CANON, ProtectionCategory.PASSIVE, ProtectionCategory.CONDITIONAL);
+    public static final DeferredHolder<DivineProtection, DivineProtection> PHOENIX =
+            register("phoenix", ProtectionRarity.LEGENDARY, ProtectionOrigin.CANON, ProtectionCategory.CONDITIONAL);
+    public static final DeferredHolder<DivineProtection, DivineProtection> WIND_READING =
+            register("wind_reading", ProtectionRarity.RARE, ProtectionOrigin.CANON, ProtectionCategory.PASSIVE);
+    public static final DeferredHolder<DivineProtection, DivineProtection> ARROW_EVASION =
+            register("arrow_evasion", ProtectionRarity.RARE, ProtectionOrigin.CANON, ProtectionCategory.PASSIVE);
+    public static final DeferredHolder<DivineProtection, DivineProtection> PROVIDENCE =
+            register("providence", ProtectionRarity.LEGENDARY, ProtectionOrigin.CUSTOM, ProtectionCategory.PASSIVE);
+    public static final DeferredHolder<DivineProtection, DivineProtection> WANDERER =
+            register("wanderer", ProtectionRarity.UNCOMMON, ProtectionOrigin.CUSTOM, ProtectionCategory.PASSIVE);
+    public static final DeferredHolder<DivineProtection, DivineProtection> MINER =
+            register("miner", ProtectionRarity.COMMON, ProtectionOrigin.CUSTOM, ProtectionCategory.PASSIVE);
+    public static final DeferredHolder<DivineProtection, DivineProtection> HUNTER =
+            register("hunter", ProtectionRarity.UNCOMMON, ProtectionOrigin.CUSTOM, ProtectionCategory.PASSIVE);
+    public static final DeferredHolder<DivineProtection, DivineProtection> EXPLORER =
+            register("explorer", ProtectionRarity.RARE, ProtectionOrigin.CUSTOM, ProtectionCategory.PASSIVE);
+
+    private static DeferredHolder<DivineProtection, DivineProtection> register(
+            String name, ProtectionRarity rarity, ProtectionOrigin origin,
+            ProtectionCategory first, ProtectionCategory... others) {
+        return PROTECTIONS.register(name, () -> new DivineProtection(rarity, origin, first, others));
+    }
+
+    private ModProtections() {
+    }
+}

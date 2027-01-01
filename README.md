@@ -8,8 +8,8 @@ Unofficial fan mod for Minecraft 1.21.1 (NeoForge, Java 21).
 - Test in game: `./gradlew runClient` or `./gradlew runServer`.
 
 ## Status
-- [x] Phase 1: project setup (not yet compiled)
-- [ ] Phase 2: registry and persistent player data
+- [x] Phase 1: project setup (builds on GitHub)
+- [ ] Phase 2: registry and persistent player data (written, awaiting build and in-game test)
 - [ ] Phase 3: initial protection
 - [ ] Phase 4: advancement rewards
 - [ ] Phase 5: abilities

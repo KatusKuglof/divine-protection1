@@ -1,0 +1,51 @@
+package com.divineprotection.player;
+
+import com.divineprotection.protection.DivineProtection;
+import com.divineprotection.protection.ModProtections;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Player;
+
+import java.util.List;
+import java.util.Objects;
+
+/** The only place player data is changed. Every change is made on the server, then synced. */
+public final class PlayerDataManager {
+    /** Read access on either side. On the client this is the copy sent by the server. */
+    public static PlayerProtectionData get(Player player) {
+        return player.getData(ModAttachments.PROTECTION_DATA);
+    }
+
+    /** Owned protections that are currently registered. */
+    public static List<DivineProtection> owned(Player player) {
+        return get(player).protections().stream()
+                .map(ModProtections.REGISTRY::get)
+                .filter(Objects::nonNull)
+                .toList();
+    }
+
+    /** @return false if the player already had it */
+    public static boolean grant(ServerPlayer player, DivineProtection protection) {
+        return syncIf(player, get(player).add(protection.id()));
+    }
+
+    /** @return false if the player did not have it */
+    public static boolean revoke(ServerPlayer player, DivineProtection protection) {
+        return syncIf(player, get(player).remove(protection.id()));
+    }
+
+    /** Clears everything, including the initial-assignment and advancement flags. */
+    public static void reset(ServerPlayer player) {
+        player.setData(ModAttachments.PROTECTION_DATA, new PlayerProtectionData());
+        syncIf(player, true);
+    }
+
+    private static boolean syncIf(ServerPlayer player, boolean changed) {
+        if (changed) {
+            player.syncData(ModAttachments.PROTECTION_DATA);
+        }
+        return changed;
+    }
+
+    private PlayerDataManager() {
+    }
+}
