@@ -1,0 +1,18 @@
+package com.divineprotection;
+
+import com.mojang.logging.LogUtils;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.common.Mod;
+import org.slf4j.Logger;
+
+/** Common entry point, loaded on both the client and the dedicated server. */
+@Mod(DivineProtectionMod.MOD_ID)
+public final class DivineProtectionMod {
+    public static final String MOD_ID = "divineprotection";
+    private static final Logger LOGGER = LogUtils.getLogger();
+
+    public DivineProtectionMod(IEventBus modBus, ModContainer container) {
+        LOGGER.info("Loading {} {}", MOD_ID, container.getModInfo().getVersion());
+    }
+}
