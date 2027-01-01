@@ -33,7 +33,11 @@ public final class PlayerProtectionData {
     private PlayerProtectionData(boolean initialAssigned, List<ResourceLocation> protections,
                                  List<ResourceLocation> usedAdvancements) {
         this.initialAssigned = initialAssigned;
-        this.protections.addAll(protections);
+        // "providence" was renamed to "fiction_slayer".
+        protections.forEach(id -> this.protections.add(
+                id.toString().equals("divineprotection:providence")
+                        ? ResourceLocation.fromNamespaceAndPath(id.getNamespace(), "fiction_slayer")
+                        : id));
         this.usedAdvancements.addAll(usedAdvancements);
     }
 
@@ -60,6 +64,10 @@ public final class PlayerProtectionData {
 
     void markInitialAssigned() {
         initialAssigned = true;
+    }
+
+    boolean useAdvancement(ResourceLocation id) {
+        return usedAdvancements.add(id);
     }
 
     boolean remove(ResourceLocation id) {

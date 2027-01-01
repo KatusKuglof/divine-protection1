@@ -1,5 +1,6 @@
 package com.divineprotection;
 
+import com.divineprotection.advancement.AdvancementRewardHandler;
 import com.divineprotection.command.ProtectionCommands;
 import com.divineprotection.config.ProtectionConfig;
 import com.divineprotection.player.InitialProtectionHandler;
@@ -26,5 +27,6 @@ public final class DivineProtectionMod {
         container.registerConfig(ModConfig.Type.SERVER, ProtectionConfig.SPEC);
         NeoForge.EVENT_BUS.addListener(ProtectionCommands::register);
         NeoForge.EVENT_BUS.addListener(InitialProtectionHandler::onPlayerTick);
+        NeoForge.EVENT_BUS.addListener(AdvancementRewardHandler::onAdvancement);
     }
 }

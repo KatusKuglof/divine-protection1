@@ -29,8 +29,8 @@ public final class ModProtections {
             register("wind_reading", ProtectionRarity.RARE, ProtectionOrigin.CANON, ProtectionCategory.PASSIVE);
     public static final DeferredHolder<DivineProtection, DivineProtection> ARROW_EVASION =
             register("arrow_evasion", ProtectionRarity.RARE, ProtectionOrigin.CANON, ProtectionCategory.PASSIVE);
-    public static final DeferredHolder<DivineProtection, DivineProtection> PROVIDENCE =
-            register("providence", ProtectionRarity.LEGENDARY, ProtectionOrigin.CUSTOM, ProtectionCategory.PASSIVE);
+    public static final DeferredHolder<DivineProtection, DivineProtection> FICTION_SLAYER =
+            register("fiction_slayer", ProtectionRarity.LEGENDARY, ProtectionOrigin.CUSTOM, ProtectionCategory.PASSIVE);
     public static final DeferredHolder<DivineProtection, DivineProtection> WANDERER =
             register("wanderer", ProtectionRarity.UNCOMMON, ProtectionOrigin.CUSTOM, ProtectionCategory.PASSIVE);
     public static final DeferredHolder<DivineProtection, DivineProtection> MINER =

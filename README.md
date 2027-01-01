@@ -11,7 +11,7 @@ Unofficial fan mod for Minecraft 1.21.1 (NeoForge, Java 21).
 - [x] Phase 1: project setup (builds on GitHub)
 - [x] Phase 2: registry and persistent player data (tested in game)
 - [ ] Phase 3: initial protection (written, awaiting build and in-game test)
-- [ ] Phase 4: advancement rewards (challenge advancements guarantee a protection)
+- [ ] Phase 4: advancement rewards (written, awaiting build and in-game test)
 - [ ] Phase 5: abilities
 - [ ] Phase 6: GUI
 - [ ] Phase 7: ability menu and keybinds

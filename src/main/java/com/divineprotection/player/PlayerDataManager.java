@@ -2,6 +2,7 @@ package com.divineprotection.player;
 
 import com.divineprotection.protection.DivineProtection;
 import com.divineprotection.protection.ModProtections;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 
@@ -36,6 +37,11 @@ public final class PlayerDataManager {
     static void completeInitialAssignment(ServerPlayer player) {
         get(player).markInitialAssigned();
         player.syncData(ModAttachments.PROTECTION_DATA);
+    }
+
+    /** @return false if this advancement's one reward attempt was already spent */
+    public static boolean useAdvancement(ServerPlayer player, ResourceLocation advancement) {
+        return syncIf(player, get(player).useAdvancement(advancement));
     }
 
     /** Clears everything, including the initial-assignment and advancement flags. */

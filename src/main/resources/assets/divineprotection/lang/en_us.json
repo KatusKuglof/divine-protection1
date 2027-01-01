@@ -9,8 +9,8 @@
   "protection.divineprotection.wind_reading.description": "Reveals what moves unseen through the air.",
   "protection.divineprotection.arrow_evasion": "Divine Protection of Arrow Evasion",
   "protection.divineprotection.arrow_evasion.description": "Turns projectiles away from its bearer.",
-  "protection.divineprotection.providence": "Divine Protection of Providence",
-  "protection.divineprotection.providence.description": "[CUSTOM] Draws further blessings toward great deeds.",
+  "protection.divineprotection.fiction_slayer": "Divine Protection of the Fiction Slayer",
+  "protection.divineprotection.fiction_slayer.description": "[CUSTOM] Triples the chance of further blessings from advancements.",
   "protection.divineprotection.wanderer": "Divine Protection of the Wanderer",
   "protection.divineprotection.wanderer.description": "[CUSTOM] Eases the hardships of the road.",
   "protection.divineprotection.miner": "Divine Protection of the Miner",
@@ -27,5 +27,9 @@
   "commands.divineprotection.revoke.missing": "%s does not have %s",
   "commands.divineprotection.reset.success": "Reset all Divine Protection data for %s",
   "notification.divineprotection.title": "Divine Protection",
-  "notification.divineprotection.chat": "You have received the %s: %s"
+  "notification.divineprotection.chat": "You have received the %s: %s",
+  "advancements.divineprotection.discover_ancient_city.title": "Silent Halls",
+  "advancements.divineprotection.discover_ancient_city.description": "Discover an Ancient City",
+  "advancements.divineprotection.discover_ocean_monument.title": "Beneath the Waves",
+  "advancements.divineprotection.discover_ocean_monument.description": "Discover an Ocean Monument"
 }
