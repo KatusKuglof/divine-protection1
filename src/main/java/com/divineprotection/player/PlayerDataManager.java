@@ -44,6 +44,11 @@ public final class PlayerDataManager {
         return syncIf(player, get(player).useAdvancement(advancement));
     }
 
+    public static void setCooldown(ServerPlayer player, ResourceLocation id, long end) {
+        get(player).setCooldown(id, end);
+        syncIf(player, true);
+    }
+
     /** Clears everything, including the initial-assignment and advancement flags. */
     public static void reset(ServerPlayer player) {
         player.setData(ModAttachments.PROTECTION_DATA, new PlayerProtectionData());

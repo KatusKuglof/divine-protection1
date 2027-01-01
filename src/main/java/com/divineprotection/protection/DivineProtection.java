@@ -1,5 +1,6 @@
 package com.divineprotection.protection;
 
+import com.divineprotection.ability.Ability;
 import net.minecraft.Util;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -15,10 +16,13 @@ public class DivineProtection {
     private final ProtectionOrigin origin;
     private final Set<ProtectionCategory> categories;
 
-    public DivineProtection(ProtectionRarity rarity, ProtectionOrigin origin,
+    private final Ability ability;
+
+    public DivineProtection(ProtectionRarity rarity, ProtectionOrigin origin, Ability ability,
                             ProtectionCategory first, ProtectionCategory... others) {
         this.rarity = rarity;
         this.origin = origin;
+        this.ability = ability;
         this.categories = Collections.unmodifiableSet(EnumSet.of(first, others));
     }
 
@@ -32,6 +36,10 @@ public class DivineProtection {
 
     public Set<ProtectionCategory> categories() {
         return categories;
+    }
+
+    public Ability ability() {
+        return ability;
     }
 
     public ResourceLocation id() {

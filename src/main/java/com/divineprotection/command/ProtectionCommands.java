@@ -1,8 +1,10 @@
 package com.divineprotection.command;
 
+import com.divineprotection.ability.AbilityManager;
 import com.divineprotection.player.PlayerDataManager;
 import com.divineprotection.protection.DivineProtection;
 import com.divineprotection.protection.ModProtections;
+import com.divineprotection.protection.ProtectionCategory;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.commands.CommandSourceStack;
@@ -28,6 +30,23 @@ public final class ProtectionCommands {
                         .then(Commands.argument("player", EntityArgument.player())
                                 .requires(source -> source.hasPermission(2))
                                 .executes(ctx -> list(ctx.getSource(), EntityArgument.getPlayer(ctx, "player")))))
+                .then(Commands.literal("activate")
+                        .then(Commands.argument("protection", ResourceLocationArgument.id())
+                                .suggests((ctx, builder) -> SharedSuggestionProvider.suggestResource(
+                                        PlayerDataManager.owned(ctx.getSource().getPlayerOrException()).stream()
+                                                .filter(p -> p.categories().contains(ProtectionCategory.ACTIVE))
+                                                .map(DivineProtection::id), builder))
+                                .executes(ctx -> {
+                                    ResourceLocation id = ResourceLocationArgument.getId(ctx, "protection");
+                                    DivineProtection protection = ModProtections.REGISTRY.get(id);
+                                    if (protection == null) {
+                                        ctx.getSource().sendFailure(
+                                                Component.translatable(KEY + "unknown", id.toString()));
+                                        return 0;
+                                    }
+                                    return AbilityManager.activate(ctx.getSource().getPlayerOrException(),
+                                            protection) ? 1 : 0;
+                                })))
                 .then(Commands.literal("grant")
                         .requires(source -> source.hasPermission(2))
                         .then(Commands.argument("player", EntityArgument.player())
