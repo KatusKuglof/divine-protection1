@@ -25,5 +25,7 @@
   "commands.divineprotection.grant.duplicate": "%s already has %s",
   "commands.divineprotection.revoke.success": "Removed %s from %s",
   "commands.divineprotection.revoke.missing": "%s does not have %s",
-  "commands.divineprotection.reset.success": "Reset all Divine Protection data for %s"
+  "commands.divineprotection.reset.success": "Reset all Divine Protection data for %s",
+  "notification.divineprotection.title": "Divine Protection",
+  "notification.divineprotection.chat": "You have received the %s: %s"
 }

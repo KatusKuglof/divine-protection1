@@ -58,6 +58,10 @@ public final class PlayerProtectionData {
         return protections.add(id);
     }
 
+    void markInitialAssigned() {
+        initialAssigned = true;
+    }
+
     boolean remove(ResourceLocation id) {
         return protections.remove(id);
     }

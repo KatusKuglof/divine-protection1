@@ -33,6 +33,11 @@ public final class PlayerDataManager {
         return syncIf(player, get(player).remove(protection.id()));
     }
 
+    static void completeInitialAssignment(ServerPlayer player) {
+        get(player).markInitialAssigned();
+        player.syncData(ModAttachments.PROTECTION_DATA);
+    }
+
     /** Clears everything, including the initial-assignment and advancement flags. */
     public static void reset(ServerPlayer player) {
         player.setData(ModAttachments.PROTECTION_DATA, new PlayerProtectionData());
