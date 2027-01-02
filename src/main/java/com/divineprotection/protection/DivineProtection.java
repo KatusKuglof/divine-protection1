@@ -47,7 +47,7 @@ public class DivineProtection {
     }
 
     public MutableComponent displayName() {
-        return Component.translatable(Util.makeDescriptionId("protection", id())).withStyle(rarity.color());
+        return Component.translatable(Util.makeDescriptionId("protection", id())).withStyle(style -> style.withColor(rarity.color()));
     }
 
     public MutableComponent description() {

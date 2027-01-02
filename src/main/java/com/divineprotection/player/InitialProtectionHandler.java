@@ -2,7 +2,6 @@ package com.divineprotection.player;
 
 import com.divineprotection.config.ProtectionConfig;
 import com.divineprotection.protection.DivineProtection;
-import com.divineprotection.protection.ModProtections;
 import com.divineprotection.protection.ProtectionPicker;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.common.util.FakePlayer;
@@ -21,16 +20,14 @@ public final class InitialProtectionHandler {
             return;
         }
 
-        List<DivineProtection> candidates = ModProtections.REGISTRY.stream()
-                .filter(p -> !PlayerDataManager.get(player).protections().contains(p.id()))
-                .toList();
+        List<DivineProtection> candidates = PlayerDataManager.obtainable(player);
         if (candidates.isEmpty()) {
             PlayerDataManager.completeInitialAssignment(player);
             return;
         }
 
         // Stays unassigned if the config gives every candidate a weight of zero.
-        ProtectionPicker.pick(candidates, ProtectionConfig::initialWeight, player.getRandom())
+        ProtectionPicker.pick(candidates, ProtectionConfig::rarityWeight, player.getRandom())
                 .ifPresent(protection -> {
                     PlayerDataManager.grant(player, protection);
                     PlayerDataManager.completeInitialAssignment(player);

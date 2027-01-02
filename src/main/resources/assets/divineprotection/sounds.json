@@ -10,5 +10,11 @@
     "sounds": [
       "divineprotection:parry"
     ]
+  },
+  "teleport": {
+    "subtitle": "subtitles.divineprotection.teleport",
+    "sounds": [
+      "divineprotection:teleport"
+    ]
   }
 }

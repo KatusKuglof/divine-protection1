@@ -1,21 +1,20 @@
 package com.divineprotection.protection;
 
-import net.minecraft.ChatFormatting;
-
-/** Rarity tier and the colour used to show it. */
+/** Rarity tier and the RGB colour of its names. */
 public enum ProtectionRarity {
-    COMMON(ChatFormatting.WHITE),
-    UNCOMMON(ChatFormatting.GREEN),
-    RARE(ChatFormatting.AQUA),
-    LEGENDARY(ChatFormatting.GOLD);
+    COMMON(0x55FF55),
+    RARE(0x55FFFF),
+    EPIC(0xB45CFF),
+    LEGENDARY(0xFF8C00),
+    MYTHICAL(0xFFFF55);
 
-    private final ChatFormatting color;
+    private final int color;
 
-    ProtectionRarity(ChatFormatting color) {
+    ProtectionRarity(int color) {
         this.color = color;
     }
 
-    public ChatFormatting color() {
+    public int color() {
         return color;
     }
 }

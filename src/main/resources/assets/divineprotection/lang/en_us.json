@@ -49,5 +49,6 @@
   "ability.divineprotection.direction.east": "east",
   "ability.divineprotection.direction.southeast": "southeast",
   "ability.divineprotection.explorer.blocks": "%s blocks",
-  "subtitles.divineprotection.parry": "An attack is parried"
+  "subtitles.divineprotection.parry": "An attack is parried",
+  "subtitles.divineprotection.teleport": "Someone blinks out of harm's way"
 }

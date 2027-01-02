@@ -11,7 +11,7 @@ import java.util.OptionalDouble;
 
 /** Server settings, stored in divineprotection-server.toml. */
 public final class ProtectionConfig {
-    private static final Map<ProtectionRarity, ModConfigSpec.IntValue> INITIAL_WEIGHTS =
+    private static final Map<ProtectionRarity, ModConfigSpec.DoubleValue> WEIGHTS =
             new EnumMap<>(ProtectionRarity.class);
 
     private static final Map<ProtectionRarity, ModConfigSpec.DoubleValue> REWARD_CHANCES =
@@ -20,25 +20,33 @@ public final class ProtectionConfig {
     private static final ModConfigSpec.DoubleValue MAX_REWARD_CHANCE;
     private static final ModConfigSpec.ConfigValue<List<? extends String>> OVERRIDES;
 
+    private static final ModConfigSpec.IntValue MAX_PROTECTIONS;
+
     public static final ModConfigSpec SPEC;
 
     static {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
-        builder.comment("Relative chance of each rarity for a player's first protection.",
+        MAX_PROTECTIONS = builder
+                .comment("Most protections a player can earn. Owners of the Fiction Slayer have no limit.")
+                .defineInRange("max_protections", 4, 1, 1000);
+
+        builder.comment("Relative chance of each rarity for a first or guaranteed protection.",
                         "A tier's weight is shared equally by the protections in it. 0 disables a tier.")
-                .push("initial_weights");
-        define(builder, ProtectionRarity.COMMON, "common", 50);
-        define(builder, ProtectionRarity.UNCOMMON, "uncommon", 30);
-        define(builder, ProtectionRarity.RARE, "rare", 15);
-        define(builder, ProtectionRarity.LEGENDARY, "legendary", 5);
+                .push("rarity_weights");
+        defineWeight(builder, ProtectionRarity.COMMON, "common", 50.0);
+        defineWeight(builder, ProtectionRarity.RARE, "rare", 30.0);
+        defineWeight(builder, ProtectionRarity.EPIC, "epic", 15.0);
+        defineWeight(builder, ProtectionRarity.LEGENDARY, "legendary", 5.0);
+        defineWeight(builder, ProtectionRarity.MYTHICAL, "mythical", 0.5);
         builder.pop();
 
         builder.comment("Percent chance that a normal advancement gives a protection of each rarity.")
-                .push("advancement_chances");
+                .push("rarity_chances");
         defineChance(builder, ProtectionRarity.COMMON, "common", 15.0);
-        defineChance(builder, ProtectionRarity.UNCOMMON, "uncommon", 5.0);
-        defineChance(builder, ProtectionRarity.RARE, "rare", 2.0);
+        defineChance(builder, ProtectionRarity.RARE, "rare", 5.0);
+        defineChance(builder, ProtectionRarity.EPIC, "epic", 2.0);
         defineChance(builder, ProtectionRarity.LEGENDARY, "legendary", 1.0);
+        defineChance(builder, ProtectionRarity.MYTHICAL, "mythical", 0.5);
         builder.pop();
 
         builder.push("advancement_rewards");
@@ -57,8 +65,9 @@ public final class ProtectionConfig {
         SPEC = builder.build();
     }
 
-    private static void define(ModConfigSpec.Builder builder, ProtectionRarity rarity, String key, int weight) {
-        INITIAL_WEIGHTS.put(rarity, builder.defineInRange(key, weight, 0, 100_000));
+    private static void defineWeight(ModConfigSpec.Builder builder, ProtectionRarity rarity, String key,
+                                     double weight) {
+        WEIGHTS.put(rarity, builder.defineInRange(key, weight, 0.0, 100_000.0));
     }
 
     private static void defineChance(ModConfigSpec.Builder builder, ProtectionRarity rarity, String key,
@@ -101,8 +110,12 @@ public final class ProtectionConfig {
         return MAX_REWARD_CHANCE.get();
     }
 
-    public static int initialWeight(ProtectionRarity rarity) {
-        return INITIAL_WEIGHTS.get(rarity).get();
+    public static double rarityWeight(ProtectionRarity rarity) {
+        return WEIGHTS.get(rarity).get();
+    }
+
+    public static int maxProtections() {
+        return MAX_PROTECTIONS.get();
     }
 
     private ProtectionConfig() {

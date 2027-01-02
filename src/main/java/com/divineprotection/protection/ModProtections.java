@@ -36,17 +36,17 @@ public final class ModProtections {
     public static final DeferredHolder<DivineProtection, DivineProtection> WIND_READING =
             register("wind_reading", ProtectionRarity.RARE, ProtectionOrigin.CANON, Ability.NONE, ProtectionCategory.PASSIVE);
     public static final DeferredHolder<DivineProtection, DivineProtection> ARROW_EVASION =
-            register("arrow_evasion", ProtectionRarity.RARE, ProtectionOrigin.CANON, new ArrowEvasionAbility(), ProtectionCategory.PASSIVE);
+            register("arrow_evasion", ProtectionRarity.EPIC, ProtectionOrigin.CANON, new ArrowEvasionAbility(), ProtectionCategory.PASSIVE);
     public static final DeferredHolder<DivineProtection, DivineProtection> FICTION_SLAYER =
-            register("fiction_slayer", ProtectionRarity.LEGENDARY, ProtectionOrigin.CUSTOM, Ability.NONE, ProtectionCategory.PASSIVE);
+            register("fiction_slayer", ProtectionRarity.MYTHICAL, ProtectionOrigin.CUSTOM, Ability.NONE, ProtectionCategory.PASSIVE);
     public static final DeferredHolder<DivineProtection, DivineProtection> WANDERER =
-            register("wanderer", ProtectionRarity.UNCOMMON, ProtectionOrigin.CUSTOM, new WandererAbility(), ProtectionCategory.PASSIVE);
+            register("wanderer", ProtectionRarity.COMMON, ProtectionOrigin.CUSTOM, new WandererAbility(), ProtectionCategory.PASSIVE);
     public static final DeferredHolder<DivineProtection, DivineProtection> MINER =
-            register("miner", ProtectionRarity.COMMON, ProtectionOrigin.CUSTOM, new MinerAbility(), ProtectionCategory.PASSIVE);
+            register("miner", ProtectionRarity.RARE, ProtectionOrigin.CUSTOM, new MinerAbility(), ProtectionCategory.PASSIVE);
     public static final DeferredHolder<DivineProtection, DivineProtection> HUNTER =
-            register("hunter", ProtectionRarity.UNCOMMON, ProtectionOrigin.CUSTOM, new HunterAbility(), ProtectionCategory.PASSIVE);
+            register("hunter", ProtectionRarity.COMMON, ProtectionOrigin.CUSTOM, new HunterAbility(), ProtectionCategory.PASSIVE);
     public static final DeferredHolder<DivineProtection, DivineProtection> EXPLORER =
-            register("explorer", ProtectionRarity.RARE, ProtectionOrigin.CUSTOM, new ExplorerAbility(), ProtectionCategory.ACTIVE);
+            register("explorer", ProtectionRarity.EPIC, ProtectionOrigin.CUSTOM, new ExplorerAbility(), ProtectionCategory.ACTIVE);
 
     private static DeferredHolder<DivineProtection, DivineProtection> register(
             String name, ProtectionRarity rarity, ProtectionOrigin origin, Ability ability,

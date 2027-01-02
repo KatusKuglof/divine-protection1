@@ -37,9 +37,7 @@ public final class AdvancementRewardHandler {
             return;
         }
 
-        List<DivineProtection> candidates = ModProtections.REGISTRY.stream()
-                .filter(p -> !PlayerDataManager.get(player).protections().contains(p.id()))
-                .toList();
+        List<DivineProtection> candidates = PlayerDataManager.obtainable(player);
         if (candidates.isEmpty()) {
             return;
         }
@@ -50,7 +48,7 @@ public final class AdvancementRewardHandler {
                 : display.get().getType() == AdvancementType.CHALLENGE;
 
         Optional<DivineProtection> reward = guaranteed
-                ? ProtectionPicker.pick(candidates, ProtectionConfig::initialWeight, player.getRandom())
+                ? ProtectionPicker.pick(candidates, ProtectionConfig::rarityWeight, player.getRandom())
                 : roll(player, candidates, override);
 
         reward.ifPresent(protection -> {

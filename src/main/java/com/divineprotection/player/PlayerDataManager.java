@@ -1,5 +1,6 @@
 package com.divineprotection.player;
 
+import com.divineprotection.config.ProtectionConfig;
 import com.divineprotection.protection.DivineProtection;
 import com.divineprotection.protection.ModProtections;
 import net.minecraft.resources.ResourceLocation;
@@ -8,6 +9,7 @@ import net.minecraft.world.entity.player.Player;
 
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 
 /** The only place player data is changed. Every change is made on the server, then synced. */
 public final class PlayerDataManager {
@@ -21,6 +23,21 @@ public final class PlayerDataManager {
         return get(player).protections().stream()
                 .map(ModProtections.REGISTRY::get)
                 .filter(Objects::nonNull)
+                .toList();
+    }
+
+    /**
+     * Protections the player can still earn: none once at the limit, unless they own the
+     * Fiction Slayer. The operator command "grant" deliberately ignores the limit.
+     */
+    public static List<DivineProtection> obtainable(Player player) {
+        Set<ResourceLocation> ids = get(player).protections();
+        if (!ids.contains(ModProtections.FICTION_SLAYER.getId())
+                && owned(player).size() >= ProtectionConfig.maxProtections()) {
+            return List.of();
+        }
+        return ModProtections.REGISTRY.stream()
+                .filter(protection -> !ids.contains(protection.id()))
                 .toList();
     }
 

@@ -7,7 +7,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.ToDoubleFunction;
-import java.util.function.ToIntFunction;
 
 /** Weighted random choice by rarity. */
 public final class ProtectionPicker {
@@ -18,19 +17,19 @@ public final class ProtectionPicker {
      * @return empty if there are no candidates or all their weights are zero
      */
     public static Optional<DivineProtection> pick(List<DivineProtection> candidates,
-                                                  ToIntFunction<ProtectionRarity> weights,
+                                                  ToDoubleFunction<ProtectionRarity> weights,
                                                   RandomSource random) {
         Map<ProtectionRarity, Integer> counts = new EnumMap<>(ProtectionRarity.class);
         candidates.forEach(p -> counts.merge(p.rarity(), 1, Integer::sum));
 
         List<DivineProtection> eligible = candidates.stream()
-                .filter(p -> weights.applyAsInt(p.rarity()) > 0)
+                .filter(p -> weights.applyAsDouble(p.rarity()) > 0)
                 .toList();
         if (eligible.isEmpty()) {
             return Optional.empty();
         }
 
-        ToDoubleFunction<DivineProtection> share = p -> (double) weights.applyAsInt(p.rarity()) / counts.get(p.rarity());
+        ToDoubleFunction<DivineProtection> share = p -> weights.applyAsDouble(p.rarity()) / counts.get(p.rarity());
         double roll = random.nextDouble() * eligible.stream().mapToDouble(share::applyAsDouble).sum();
         for (DivineProtection protection : eligible) {
             roll -= share.applyAsDouble(protection);

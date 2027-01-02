@@ -1,6 +1,7 @@
 package com.divineprotection.ability;
 
 import com.divineprotection.protection.ModProtections;
+import com.divineprotection.registry.ModSounds;
 import java.util.Collections;
 import java.util.Set;
 import java.util.WeakHashMap;
@@ -8,7 +9,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.projectile.AbstractArrow;
@@ -61,8 +61,8 @@ public final class ArrowEvasionAbility implements Ability {
             }
         }
         // Heard both where the player left and where they arrived.
-        level.playSound(null, x, y, z, SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 1.0F, 1.0F);
-        level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ENDERMAN_TELEPORT,
+        level.playSound(null, x, y, z, ModSounds.TELEPORT.get(), SoundSource.PLAYERS, 1.0F, 1.0F);
+        level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.TELEPORT.get(),
                 SoundSource.PLAYERS, 1.0F, 1.0F);
     }
 
