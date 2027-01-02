@@ -2,6 +2,7 @@ package com.divineprotection.protection;
 
 import com.divineprotection.DivineProtectionMod;
 import com.divineprotection.ability.Ability;
+import com.divineprotection.ability.DragonAbility;
 import com.divineprotection.ability.FictionSlayerAbility;
 import com.divineprotection.ability.WindReadingAbility;
 import com.divineprotection.ability.ArrowEvasionAbility;
@@ -49,6 +50,9 @@ public final class ModProtections {
             register("hunter", ProtectionRarity.COMMON, ProtectionOrigin.CUSTOM, new HunterAbility(), ProtectionCategory.PASSIVE);
     public static final DeferredHolder<DivineProtection, DivineProtection> EXPLORER =
             register("explorer", ProtectionRarity.EPIC, ProtectionOrigin.CUSTOM, new ExplorerAbility(), ProtectionCategory.ACTIVE);
+
+    public static final DeferredHolder<DivineProtection, DivineProtection> DRAGON =
+            register("dragon", ProtectionRarity.MYTHICAL, ProtectionOrigin.CUSTOM, new DragonAbility(), ProtectionCategory.ACTIVE);
 
     private static DeferredHolder<DivineProtection, DivineProtection> register(
             String name, ProtectionRarity rarity, ProtectionOrigin origin, Ability ability,

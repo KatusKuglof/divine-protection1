@@ -3,12 +3,14 @@ package com.divineprotection.player;
 import com.divineprotection.config.ProtectionConfig;
 import com.divineprotection.protection.DivineProtection;
 import com.divineprotection.protection.ModProtections;
+import com.divineprotection.protection.ProtectionCategory;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.Set;
 
 /** The only place player data is changed. Every change is made on the server, then synced. */
@@ -64,6 +66,27 @@ public final class PlayerDataManager {
     public static void setCooldown(ServerPlayer player, ResourceLocation id, long end) {
         get(player).setCooldown(id, end);
         syncIf(player, true);
+    }
+
+    public static List<DivineProtection> activeAbilities(Player player) {
+        return owned(player).stream()
+                .filter(protection -> protection.categories().contains(ProtectionCategory.ACTIVE))
+                .toList();
+    }
+
+    /** The chosen active ability, or the first owned one if nothing valid was chosen. */
+    public static Optional<DivineProtection> selectedAbility(Player player) {
+        List<DivineProtection> active = activeAbilities(player);
+        ResourceLocation chosen = get(player).selectedAbility().orElse(null);
+        return active.stream().filter(protection -> protection.id().equals(chosen)).findFirst()
+                .or(() -> active.stream().findFirst());
+    }
+
+    public static void select(ServerPlayer player, DivineProtection protection) {
+        if (activeAbilities(player).contains(protection)) {
+            get(player).select(protection.id());
+            syncIf(player, true);
+        }
     }
 
     /** Clears everything, including the initial-assignment and advancement flags. */

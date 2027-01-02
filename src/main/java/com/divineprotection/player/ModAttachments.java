@@ -1,6 +1,7 @@
 package com.divineprotection.player;
 
 import com.divineprotection.DivineProtectionMod;
+import com.mojang.serialization.Codec;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -18,6 +19,13 @@ public final class ModAttachments {
                     .copyOnDeath()
                     .sync((holder, viewer) -> holder == viewer,
                             ByteBufCodecs.fromCodecWithRegistries(PlayerProtectionData.CODEC))
+                    .build());
+
+    /** Whether Dragon wings are out. Synced to everyone who can see the player; closed by death. */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Boolean>> DRAGON_WINGS =
+            ATTACHMENT_TYPES.register("dragon_wings", () -> AttachmentType.builder(() -> false)
+                    .serialize(Codec.BOOL)
+                    .sync(ByteBufCodecs.BOOL)
                     .build());
 
     private ModAttachments() {

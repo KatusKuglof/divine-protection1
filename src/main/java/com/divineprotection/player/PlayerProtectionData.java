@@ -9,6 +9,7 @@ import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 
 /**
@@ -24,7 +25,9 @@ public final class PlayerProtectionData {
             ResourceLocation.CODEC.listOf().optionalFieldOf("used_advancements", List.of())
                     .forGetter(PlayerProtectionData::usedAdvancementList),
             Codec.unboundedMap(ResourceLocation.CODEC, Codec.LONG).optionalFieldOf("cooldowns", Map.of())
-                    .forGetter(PlayerProtectionData::cooldownMap)
+                    .forGetter(PlayerProtectionData::cooldownMap),
+            ResourceLocation.CODEC.optionalFieldOf("selected_ability")
+                    .forGetter(PlayerProtectionData::selectedAbility)
     ).apply(instance, PlayerProtectionData::new));
 
     private boolean initialAssigned;
@@ -33,11 +36,14 @@ public final class PlayerProtectionData {
 
     private final Map<ResourceLocation, Long> cooldowns = new HashMap<>();
 
+    private ResourceLocation selectedAbility;
+
     public PlayerProtectionData() {
     }
 
     private PlayerProtectionData(boolean initialAssigned, List<ResourceLocation> protections,
-                                 List<ResourceLocation> usedAdvancements, Map<ResourceLocation, Long> cooldowns) {
+                                 List<ResourceLocation> usedAdvancements, Map<ResourceLocation, Long> cooldowns,
+                                 Optional<ResourceLocation> selected) {
         this.initialAssigned = initialAssigned;
         // "providence" was renamed to "fiction_slayer".
         protections.forEach(id -> this.protections.add(
@@ -46,6 +52,7 @@ public final class PlayerProtectionData {
                         : id));
         this.usedAdvancements.addAll(usedAdvancements);
         this.cooldowns.putAll(cooldowns);
+        this.selectedAbility = selected.orElse(null);
     }
 
     public boolean initialAssigned() {
@@ -55,6 +62,11 @@ public final class PlayerProtectionData {
     /** Owned protection IDs, in the order they were obtained. */
     public Set<ResourceLocation> protections() {
         return Collections.unmodifiableSet(protections);
+    }
+
+    /** The ability bound to the "use ability" key, if one was chosen. */
+    public Optional<ResourceLocation> selectedAbility() {
+        return Optional.ofNullable(selectedAbility);
     }
 
     /** Game time at which the cooldown ends, or 0 if it never started. */
@@ -84,6 +96,10 @@ public final class PlayerProtectionData {
 
     boolean useAdvancement(ResourceLocation id) {
         return usedAdvancements.add(id);
+    }
+
+    void select(ResourceLocation id) {
+        selectedAbility = id;
     }
 
     void setCooldown(ResourceLocation id, long end) {

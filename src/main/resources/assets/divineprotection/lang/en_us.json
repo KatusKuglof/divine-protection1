@@ -78,5 +78,16 @@
   "protection.divineprotection.wanderer.details": "%s%% less hazard damage and %s%% faster movement.",
   "protection.divineprotection.miner.details": "+%s%% mining speed. %s%% chance of ore from stone or deepslate.",
   "protection.divineprotection.hunter.details": "+%s%% damage to hostile mobs. Warns you when one targets you.",
-  "protection.divineprotection.explorer.details": "Finds a structure within %s chunks. Use /divineprotection activate divineprotection:explorer."
+  "protection.divineprotection.explorer.details": "Finds a structure within %s chunks. Use it from the ability menu or key.",
+  "protection.divineprotection.dragon": "Divine Protection of the Dragon",
+  "protection.divineprotection.dragon.description": "[CUSTOM] Grants the wings of the Ender Dragon.",
+  "protection.divineprotection.dragon.details": "Use the ability key to unfold or fold the wings, then jump in mid-air to glide. Your chestplate stays on.",
+  "ability.divineprotection.dragon.opened": "Dragon wings unfurled",
+  "ability.divineprotection.dragon.closed": "Dragon wings folded",
+  "ability.divineprotection.none": "You have no active ability",
+  "key.divineprotection.ability_menu": "Open Ability Menu",
+  "key.divineprotection.use_ability": "Use Selected Ability",
+  "gui.divineprotection.abilities": "Abilities",
+  "gui.divineprotection.activate": "Activate",
+  "gui.divineprotection.requires": "Locked: obtain this protection"
 }

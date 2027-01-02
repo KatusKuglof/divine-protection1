@@ -1,6 +1,5 @@
 package com.divineprotection.client.gui;
 
-import com.divineprotection.DivineProtectionMod;
 import com.divineprotection.ability.AbilityCooldownManager;
 import com.divineprotection.client.keybind.ModKeyMappings;
 import com.divineprotection.config.ProtectionConfig;
@@ -8,7 +7,6 @@ import com.divineprotection.player.PlayerDataManager;
 import com.divineprotection.protection.DivineProtection;
 import com.divineprotection.protection.ModProtections;
 import com.divineprotection.protection.ProtectionCategory;
-import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.ChatFormatting;
 import net.minecraft.Util;
 import net.minecraft.client.gui.GuiGraphics;
@@ -20,6 +18,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
 
+import static com.divineprotection.client.gui.GuiStyle.*;
+
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -29,15 +29,6 @@ import java.util.Set;
 /** The codex: a grid of every protection on the left and details of the selected one on the right. */
 public final class CodexScreen extends Screen {
     private static final String KEY = "gui.divineprotection.";
-    private static final ResourceLocation FONT =
-            ResourceLocation.fromNamespaceAndPath(DivineProtectionMod.MOD_ID, "cinzel");
-
-    private static final int GOLD = 0xFFE8C260;
-    private static final int PURPLE = 0xFF7A4DC8;
-    private static final int BLUE = 0xFF4D8CE0;
-    private static final int TEXT = 0xFFE6E0F5;
-    private static final int MUTED = 0xFF948AAE;
-
     private static final int COLUMNS = 3;
     private static final int SLOT = 30;
     private static final int STEP = 34;
@@ -112,10 +103,7 @@ public final class CodexScreen extends Screen {
     @Override
     public void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         super.renderBackground(graphics, mouseX, mouseY, partialTick);
-        graphics.fillGradient(left, top, left + panelWidth, top + panelHeight, 0xF2140A26, 0xF2070C1F);
-        drawMotes(graphics);
-        graphics.renderOutline(left, top, panelWidth, panelHeight, GOLD);
-        graphics.renderOutline(left + 2, top + 2, panelWidth - 4, panelHeight - 4, PURPLE);
+        GuiStyle.panel(graphics, left, top, panelWidth, panelHeight);
         graphics.fillGradient(left + 8, top + HEADER - 2, left + panelWidth - 8, top + HEADER - 1, GOLD, BLUE);
 
         graphics.drawString(font, fancy(Component.translatable(KEY + "title")), left + 10, top + 10, GOLD);
@@ -130,27 +118,9 @@ public final class CodexScreen extends Screen {
         super.render(graphics, mouseX, mouseY, partialTick);
         DivineProtection hovered = entryAt(mouseX, mouseY);
         if (hovered != null) {
-            graphics.renderTooltip(font, owns(hovered)
+            graphics.renderTooltip(font, fancy(owns(hovered)
                     ? hovered.displayName()
-                    : Component.translatable(KEY + "unknown"), mouseX, mouseY);
-        }
-    }
-
-    private static MutableComponent fancy(MutableComponent text) {
-        return text.withStyle(style -> style.withFont(FONT));
-    }
-
-    /** Small lights drifting upwards. Positions depend only on the time, so nothing is stored. */
-    private void drawMotes(GuiGraphics graphics) {
-        double seconds = Util.getMillis() / 1000.0;
-        for (int i = 0; i < 28; i++) {
-            double rise = (seconds * (0.02 + (i % 5) * 0.006) + i * 0.137) % 1.0;
-            int x = left + 4 + (int) ((i * 0.618 % 1.0) * (panelWidth - 10) + Math.sin(seconds + i) * 3);
-            int y = top + panelHeight - 5 - (int) (rise * (panelHeight - 10));
-            int alpha = (int) (Math.sin(rise * Math.PI) * 130);
-            int color = alpha << 24 | (i % 2 == 0 ? 0xA070FF : 0x60A8FF);
-            int size = i % 7 == 0 ? 2 : 1;
-            graphics.fill(x, y, x + size, y + size, color);
+                    : Component.translatable(KEY + "unknown")), mouseX, mouseY);
         }
     }
 
@@ -162,8 +132,8 @@ public final class CodexScreen extends Screen {
         String limit = owned.contains(ModProtections.FICTION_SLAYER.getId())
                 ? "\u221E"
                 : String.valueOf(ProtectionConfig.maxProtections());
-        Component text = Component.translatable(KEY + "count",
-                PlayerDataManager.owned(minecraft.player).size(), limit);
+        Component text = fancy(Component.translatable(KEY + "count",
+                PlayerDataManager.owned(minecraft.player).size(), limit));
         graphics.drawString(font, text, left + panelWidth - 10 - font.width(text), top + 11, TEXT);
     }
 
@@ -188,22 +158,7 @@ public final class CodexScreen extends Screen {
                 int alpha = 150 + (int) (Math.sin(Util.getMillis() / 250.0) * 105);
                 graphics.renderOutline(x - 1, y - 1, SLOT + 2, SLOT + 2, alpha << 24 | (GOLD & 0xFFFFFF));
             }
-            drawIcon(graphics, protection, x + 3, y + 3, 24, owned);
-        }
-    }
-
-    private void drawIcon(GuiGraphics graphics, DivineProtection protection, int x, int y, int size, boolean owned) {
-        ResourceLocation id = protection.id();
-        ResourceLocation texture = ResourceLocation.fromNamespaceAndPath(
-                id.getNamespace(), "textures/gui/icon/" + id.getPath() + ".png");
-        RenderSystem.enableBlend();
-        if (!owned) {
-            graphics.setColor(0.02F, 0.01F, 0.06F, 1.0F);
-        }
-        graphics.blit(texture, x, y, size, size, 0.0F, 0.0F, 16, 16, 16, 16);
-        graphics.setColor(1.0F, 1.0F, 1.0F, 1.0F);
-        if (!owned) {
-            graphics.drawCenteredString(font, "?", x + size / 2, y + size / 2 - 4, MUTED);
+            GuiStyle.icon(graphics, font, protection, x + 3, y + 3, 24, owned);
         }
     }
 
@@ -211,7 +166,7 @@ public final class CodexScreen extends Screen {
     }
 
     private void wrap(List<Row> rows, Component text, int color, int width) {
-        font.split(text, width).forEach(line -> rows.add(new Row(line, color)));
+        font.split(fancy(text), width).forEach(line -> rows.add(new Row(line, color)));
     }
 
     private static void gap(List<Row> rows) {
@@ -224,7 +179,7 @@ public final class CodexScreen extends Screen {
         String rarityKey = "rarity.divineprotection." + protection.rarity().name().toLowerCase(Locale.ROOT);
         int rarityColor = 0xFF000000 | protection.rarity().color();
 
-        wrap(rows, fancy(owned ? protection.displayName() : Component.translatable(KEY + "unknown")),
+        wrap(rows, owned ? protection.displayName() : Component.translatable(KEY + "unknown"),
                 owned ? rarityColor : MUTED, width);
         wrap(rows, Component.translatable(rarityKey), rarityColor, width);
         gap(rows);
@@ -261,11 +216,6 @@ public final class CodexScreen extends Screen {
         return rows;
     }
 
-    private static String time(long ticks) {
-        long seconds = (ticks + 19) / 20;
-        return seconds < 60 ? seconds + "s" : seconds / 60 + "m " + seconds % 60 + "s";
-    }
-
     private void drawDetails(GuiGraphics graphics) {
         if (selected == null) {
             return;
@@ -274,7 +224,7 @@ public final class CodexScreen extends Screen {
         int y = top + HEADER + 6;
         int width = left + panelWidth - 10 - x;
         int viewHeight = panelHeight - HEADER - 14;
-        drawIcon(graphics, selected, x, y, 32, owns(selected));
+        GuiStyle.icon(graphics, font, selected, x, y, 32, owns(selected));
 
         List<Row> rows = detailRows(selected, width);
         int textTop = y + 36;

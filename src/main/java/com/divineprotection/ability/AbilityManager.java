@@ -40,12 +40,12 @@ public final class AbilityManager {
         if (!PlayerDataManager.get(player).protections().contains(protection.id())
                 || !protection.categories().contains(ProtectionCategory.ACTIVE)
                 || !player.isAlive() || player.isSpectator()) {
-            player.sendSystemMessage(Component.translatable(key + "unavailable", protection.displayName()));
+            player.displayClientMessage(Component.translatable(key + "unavailable", protection.displayName()), true);
             return false;
         }
         long remaining = AbilityCooldownManager.remaining(player, protection.id());
         if (remaining > 0) {
-            player.sendSystemMessage(Component.translatable(key + "cooldown", (remaining + 19) / 20));
+            player.displayClientMessage(Component.translatable(key + "cooldown", (remaining + 19) / 20), true);
             return false;
         }
         if (!protection.ability().activate(player)) {
