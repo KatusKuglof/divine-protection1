@@ -14,6 +14,6 @@ Unofficial fan mod for Minecraft 1.21.1 (NeoForge, Java 21).
 - [ ] Phase 4: advancement rewards (pushed, in-game test not confirmed)
 - [ ] Phase 5: abilities (built; revisions awaiting build and in-game test)
 - [x] Phase 6: GUI, opened with G (built on GitHub)
-- [ ] Phase 7: ability menu (R), ability key (V), Dragon wings (written, awaiting build and in-game test)
+- [x] Phase 7: ability menu (R), ability key (V), Dragon wings (tested in game)
 - [ ] Phase 8: more protections
 - [ ] Phase 9: final testing

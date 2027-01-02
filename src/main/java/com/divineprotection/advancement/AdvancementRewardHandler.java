@@ -10,6 +10,7 @@ import com.divineprotection.protection.ProtectionRarity;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.AdvancementType;
 import net.minecraft.advancements.DisplayInfo;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 import net.neoforged.neoforge.common.util.FakePlayer;
@@ -26,11 +27,23 @@ import java.util.OptionalDouble;
  * protection; other visible ones roll per rarity. Hidden (recipe) advancements are ignored.
  */
 public final class AdvancementRewardHandler {
+    private static final ResourceLocation FREE_THE_END =
+            ResourceLocation.withDefaultNamespace("end/kill_dragon");
+
     public static void onAdvancement(AdvancementEvent.AdvancementEarnEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player) || player instanceof FakePlayer) {
             return;
         }
         AdvancementHolder advancement = event.getAdvancement();
+        // Free the End always gives the Dragon, even to a player who is at the limit.
+        if (advancement.id().equals(FREE_THE_END) && !PlayerDataManager.get(player).protections()
+                .contains(ModProtections.DRAGON.getId())) {
+            PlayerDataManager.useAdvancement(player, advancement.id());
+            DivineProtection dragon = ModProtections.DRAGON.get();
+            PlayerDataManager.grant(player, dragon);
+            AcquisitionNotifier.announce(player, dragon);
+            return;
+        }
         Optional<DisplayInfo> display = advancement.value().display();
         // The attempt is spent even if it fails.
         if (display.isEmpty() || !PlayerDataManager.useAdvancement(player, advancement.id())) {

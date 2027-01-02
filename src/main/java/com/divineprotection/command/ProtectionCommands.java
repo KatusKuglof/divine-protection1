@@ -1,6 +1,7 @@
 package com.divineprotection.command;
 
 import com.divineprotection.ability.AbilityManager;
+import com.divineprotection.player.AcquisitionNotifier;
 import com.divineprotection.player.PlayerDataManager;
 import com.divineprotection.protection.DivineProtection;
 import com.divineprotection.protection.ModProtections;
@@ -102,6 +103,9 @@ public final class ProtectionCommands {
             return 0;
         }
 
+        if (grant) {
+            AcquisitionNotifier.announce(player, protection);
+        }
         source.sendSuccess(() -> Component.translatable(KEY + (grant ? "grant.success" : "revoke.success"),
                 protection.displayName(), player.getDisplayName()), true);
         return 1;

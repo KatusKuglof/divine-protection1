@@ -16,5 +16,23 @@
     "sounds": [
       "divineprotection:teleport"
     ]
+  },
+  "acquire_regular": {
+    "subtitle": "subtitles.divineprotection.acquire",
+    "sounds": [
+      "divineprotection:acquire_regular"
+    ]
+  },
+  "acquire_legendary": {
+    "subtitle": "subtitles.divineprotection.acquire",
+    "sounds": [
+      "divineprotection:acquire_legendary"
+    ]
+  },
+  "acquire_mythical": {
+    "subtitle": "subtitles.divineprotection.acquire",
+    "sounds": [
+      "divineprotection:acquire_mythical"
+    ]
   }
 }

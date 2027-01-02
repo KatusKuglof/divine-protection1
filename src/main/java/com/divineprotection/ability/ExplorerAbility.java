@@ -1,18 +1,17 @@
 package com.divineprotection.ability;
 
 import com.divineprotection.DivineProtectionMod;
+import com.divineprotection.network.ScreenMessagePayload;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket;
-import net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket;
-import net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.levelgen.structure.Structure;
+import net.neoforged.neoforge.network.PacketDistributor;
 
 /** Active: points the way to the nearest structure in the explorer_targets tag. */
 public final class ExplorerAbility implements Ability {
@@ -46,11 +45,9 @@ public final class ExplorerAbility implements Ability {
         return text.withStyle(style -> style.withColor(PURPLE));
     }
 
-    /** Light blue text in the middle of the screen. A subtitle only shows together with a title. */
+    /** Light blue text in the middle of the screen. */
     private static void showCentered(ServerPlayer player, MutableComponent text) {
-        player.connection.send(new ClientboundSetTitlesAnimationPacket(10, 80, 20));
-        player.connection.send(new ClientboundSetSubtitleTextPacket(text.withStyle(ChatFormatting.AQUA)));
-        player.connection.send(new ClientboundSetTitleTextPacket(Component.empty()));
+        PacketDistributor.sendToPlayer(player, new ScreenMessagePayload(text.withStyle(ChatFormatting.AQUA)));
     }
 
     @Override

@@ -13,11 +13,13 @@ import net.minecraft.client.particle.FlameParticle;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.client.resources.PlayerSkin;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.common.NeoForge;
@@ -27,14 +29,20 @@ import net.neoforged.neoforge.network.PacketDistributor;
 @Mod(value = DivineProtectionMod.MOD_ID, dist = Dist.CLIENT)
 public final class DivineProtectionClient {
     public DivineProtectionClient(IEventBus modBus) {
-        modBus.addListener((RegisterParticleProvidersEvent event) ->
-                event.registerSpriteSet(ModParticles.RED_FLAME.get(), FlameParticle.Provider::new));
+        modBus.addListener((RegisterParticleProvidersEvent event) -> {
+            event.registerSpriteSet(ModParticles.RED_FLAME.get(), FlameParticle.Provider::new);
+            event.registerSpriteSet(ModParticles.PURPLE_LIGHT.get(), FlameParticle.Provider::new);
+            event.registerSpriteSet(ModParticles.GOLD_LIGHT.get(), FlameParticle.Provider::new);
+        });
         modBus.addListener((RegisterKeyMappingsEvent event) -> {
             event.register(ModKeyMappings.OPEN_CODEX);
             event.register(ModKeyMappings.ABILITY_MENU);
             event.register(ModKeyMappings.USE_ABILITY);
         });
         modBus.addListener(DivineProtectionClient::addWingLayers);
+        modBus.addListener((RegisterGuiLayersEvent event) -> event.registerAboveAll(
+                ResourceLocation.fromNamespaceAndPath(DivineProtectionMod.MOD_ID, "screen_message"),
+                ScreenMessageClient::render));
         NeoForge.EVENT_BUS.addListener(DivineProtectionClient::onClientTick);
     }
 
@@ -49,6 +57,8 @@ public final class DivineProtectionClient {
 
     private static void onClientTick(ClientTickEvent.Post event) {
         PhoenixClient.tick();
+        AcquisitionClient.tick();
+        ScreenMessageClient.tick();
         Minecraft minecraft = Minecraft.getInstance();
         while (ModKeyMappings.OPEN_CODEX.consumeClick()) {
             if (minecraft.screen == null && minecraft.player != null) {
