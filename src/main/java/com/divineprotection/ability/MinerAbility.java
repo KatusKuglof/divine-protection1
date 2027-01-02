@@ -48,4 +48,9 @@ public final class MinerAbility implements Ability {
             }
         }
     }
+
+    @Override
+    public Object[] details() {
+        return new Object[]{Ability.percent(AbilityConfig.miningSpeed.get()), Ability.percent(AbilityConfig.oreChance.get())};
+    }
 }

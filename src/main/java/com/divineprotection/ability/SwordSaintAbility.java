@@ -46,4 +46,9 @@ public final class SwordSaintAbility implements Ability {
     private static boolean holdsSword(ServerPlayer player) {
         return player.getMainHandItem().is(ItemTags.SWORDS);
     }
+
+    @Override
+    public Object[] details() {
+        return new Object[]{Ability.percent(AbilityConfig.damageBonus.get()), Ability.percent(AbilityConfig.attackSpeed.get()), Ability.percent(AbilityConfig.parryChance.get()), Ability.percent(AbilityConfig.strongBonus.get()), AbilityConfig.strongHealth.get().intValue()};
+    }
 }

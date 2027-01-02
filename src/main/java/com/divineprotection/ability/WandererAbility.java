@@ -27,4 +27,9 @@ public final class WandererAbility implements Ability {
             event.setAmount((float) (event.getAmount() * (1 - AbilityConfig.hazardReduction.get())));
         }
     }
+
+    @Override
+    public Object[] details() {
+        return new Object[]{Ability.percent(AbilityConfig.hazardReduction.get()), Ability.percent(AbilityConfig.wandererSpeed.get())};
+    }
 }

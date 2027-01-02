@@ -54,7 +54,12 @@ public final class ExplorerAbility implements Ability {
     }
 
     @Override
-    public int activationCooldown() {
+    public Object[] details() {
+        return new Object[]{AbilityConfig.explorerRadius.get().intValue()};
+    }
+
+    @Override
+    public int cooldownTicks() {
         return (int) (AbilityConfig.explorerCooldown.get() * 20);
     }
 }

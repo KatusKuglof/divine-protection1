@@ -51,7 +51,7 @@ public final class AbilityManager {
         if (!protection.ability().activate(player)) {
             return false;
         }
-        AbilityCooldownManager.start(player, protection.id(), protection.ability().activationCooldown());
+        AbilityCooldownManager.start(player, protection.id(), protection.ability().cooldownTicks());
         return true;
     }
 

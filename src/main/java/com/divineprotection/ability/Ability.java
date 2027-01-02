@@ -12,10 +12,6 @@ import net.neoforged.neoforge.event.level.BlockDropsEvent;
 
 /** Behaviour of one protection. The manager only calls these for players who own it. */
 public interface Ability {
-    /** For protections whose effect lives elsewhere (Fiction Slayer: advancement rewards). */
-    Ability NONE = new Ability() {
-    };
-
     default void tick(ServerPlayer player) {
     }
 
@@ -50,8 +46,17 @@ public interface Ability {
         return false;
     }
 
-    /** Cooldown in ticks of an active ability. */
-    default int activationCooldown() {
+    /** Full cooldown in ticks, or 0 if there is none. */
+    default int cooldownTicks() {
         return 0;
+    }
+
+    /** Values for the "protection.divineprotection.<id>.details" text, read from the config. */
+    default Object[] details() {
+        return new Object[0];
+    }
+
+    static int percent(double fraction) {
+        return (int) Math.round(fraction * 100);
     }
 }

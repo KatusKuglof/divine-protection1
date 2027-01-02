@@ -76,4 +76,14 @@ public final class ArrowEvasionAbility implements Ability {
         }
         return false;
     }
+
+    @Override
+    public Object[] details() {
+        return new Object[]{Ability.percent(AbilityConfig.evasionChance.get())};
+    }
+
+    @Override
+    public int cooldownTicks() {
+        return (int) (AbilityConfig.evasionCooldown.get() * 20);
+    }
 }

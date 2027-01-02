@@ -2,6 +2,8 @@ package com.divineprotection.protection;
 
 import com.divineprotection.DivineProtectionMod;
 import com.divineprotection.ability.Ability;
+import com.divineprotection.ability.FictionSlayerAbility;
+import com.divineprotection.ability.WindReadingAbility;
 import com.divineprotection.ability.ArrowEvasionAbility;
 import com.divineprotection.ability.ExplorerAbility;
 import com.divineprotection.ability.HunterAbility;
@@ -34,11 +36,11 @@ public final class ModProtections {
     public static final DeferredHolder<DivineProtection, DivineProtection> PHOENIX =
             register("phoenix", ProtectionRarity.LEGENDARY, ProtectionOrigin.CANON, new PhoenixAbility(), ProtectionCategory.CONDITIONAL);
     public static final DeferredHolder<DivineProtection, DivineProtection> WIND_READING =
-            register("wind_reading", ProtectionRarity.RARE, ProtectionOrigin.CANON, Ability.NONE, ProtectionCategory.PASSIVE);
+            register("wind_reading", ProtectionRarity.RARE, ProtectionOrigin.CANON, new WindReadingAbility(), ProtectionCategory.PASSIVE);
     public static final DeferredHolder<DivineProtection, DivineProtection> ARROW_EVASION =
             register("arrow_evasion", ProtectionRarity.EPIC, ProtectionOrigin.CANON, new ArrowEvasionAbility(), ProtectionCategory.PASSIVE);
     public static final DeferredHolder<DivineProtection, DivineProtection> FICTION_SLAYER =
-            register("fiction_slayer", ProtectionRarity.MYTHICAL, ProtectionOrigin.CUSTOM, Ability.NONE, ProtectionCategory.PASSIVE);
+            register("fiction_slayer", ProtectionRarity.MYTHICAL, ProtectionOrigin.CUSTOM, new FictionSlayerAbility(), ProtectionCategory.PASSIVE);
     public static final DeferredHolder<DivineProtection, DivineProtection> WANDERER =
             register("wanderer", ProtectionRarity.COMMON, ProtectionOrigin.CUSTOM, new WandererAbility(), ProtectionCategory.PASSIVE);
     public static final DeferredHolder<DivineProtection, DivineProtection> MINER =

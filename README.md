@@ -13,7 +13,7 @@ Unofficial fan mod for Minecraft 1.21.1 (NeoForge, Java 21).
 - [ ] Phase 3: initial protection (written, awaiting build and in-game test)
 - [ ] Phase 4: advancement rewards (pushed, in-game test not confirmed)
 - [ ] Phase 5: abilities (built; revisions awaiting build and in-game test)
-- [ ] Phase 6: GUI
+- [ ] Phase 6: GUI, opened with G (written, awaiting build and in-game test)
 - [ ] Phase 7: ability menu and keybinds
 - [ ] Phase 8: more protections
 - [ ] Phase 9: final testing

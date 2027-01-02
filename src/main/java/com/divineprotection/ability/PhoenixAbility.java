@@ -43,4 +43,9 @@ public final class PhoenixAbility implements Ability {
         player.sendSystemMessage(Component.translatable("ability.divineprotection.phoenix.revived")
                 .withStyle(ChatFormatting.GOLD));
     }
+
+    @Override
+    public int cooldownTicks() {
+        return (int) (AbilityConfig.phoenixCooldown.get() * 20);
+    }
 }

@@ -32,4 +32,9 @@ public final class HunterAbility implements Ability {
                     mob.getDisplayName()).withStyle(ChatFormatting.RED), true);
         }
     }
+
+    @Override
+    public Object[] details() {
+        return new Object[]{Ability.percent(AbilityConfig.hunterBonus.get())};
+    }
 }
