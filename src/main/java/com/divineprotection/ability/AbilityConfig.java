@@ -48,7 +48,7 @@ public final class AbilityConfig {
         b.pop();
         b.push("miner");
         miningSpeed = b.defineInRange("mining_speed_bonus", 0.25, 0.0, 10.0);
-        oreChance = b.defineInRange("ore_chance", 0.01, 0.0, 1.0);
+        oreChance = b.defineInRange("stone_ore_chance", 0.1, 0.0, 1.0);
         b.pop();
         b.push("hunter");
         hunterBonus = b.defineInRange("damage_bonus", 0.15, 0.0, 10.0);

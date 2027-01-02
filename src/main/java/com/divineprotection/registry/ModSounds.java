@@ -11,9 +11,13 @@ public final class ModSounds {
     public static final DeferredRegister<SoundEvent> SOUNDS =
             DeferredRegister.create(Registries.SOUND_EVENT, DivineProtectionMod.MOD_ID);
 
-    public static final DeferredHolder<SoundEvent, SoundEvent> PHOENIX_CRY = SOUNDS.register("phoenix_cry",
-            () -> SoundEvent.createVariableRangeEvent(
-                    ResourceLocation.fromNamespaceAndPath(DivineProtectionMod.MOD_ID, "phoenix_cry")));
+    public static final DeferredHolder<SoundEvent, SoundEvent> PHOENIX_CRY = register("phoenix_cry");
+    public static final DeferredHolder<SoundEvent, SoundEvent> PARRY = register("parry");
+
+    private static DeferredHolder<SoundEvent, SoundEvent> register(String name) {
+        return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(
+                ResourceLocation.fromNamespaceAndPath(DivineProtectionMod.MOD_ID, name)));
+    }
 
     private ModSounds() {
     }

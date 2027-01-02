@@ -4,5 +4,11 @@
     "sounds": [
       "divineprotection:phoenix_cry"
     ]
+  },
+  "parry": {
+    "subtitle": "subtitles.divineprotection.parry",
+    "sounds": [
+      "divineprotection:parry"
+    ]
   }
 }

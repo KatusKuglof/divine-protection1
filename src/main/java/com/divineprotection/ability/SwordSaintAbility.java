@@ -1,7 +1,7 @@
 package com.divineprotection.ability;
 
+import com.divineprotection.registry.ModSounds;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.LivingEntity;
@@ -38,8 +38,8 @@ public final class SwordSaintAbility implements Ability {
                 && event.getSource().getDirectEntity() == event.getSource().getEntity();
         if (melee && holdsSword(player) && player.getRandom().nextDouble() < AbilityConfig.parryChance.get()) {
             event.setCanceled(true);
-            player.serverLevel().playSound(null, player.blockPosition(), SoundEvents.SHIELD_BLOCK,
-                    SoundSource.PLAYERS, 0.8F, 1.4F);
+            player.serverLevel().playSound(null, player.blockPosition(), ModSounds.PARRY.get(),
+                    SoundSource.PLAYERS, 1.0F, 1.0F);
         }
     }
 

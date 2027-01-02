@@ -37,7 +37,7 @@
   "ability.divineprotection.phoenix.revived": "The Phoenix calls you back!",
   "ability.divineprotection.hunter.warning": "%s is hunting you!",
   "ability.divineprotection.explorer.none": "No structure found nearby",
-  "ability.divineprotection.explorer.found": "A structure lies about %s blocks to the %s",
+  "ability.divineprotection.explorer.found": "Structure: %s %s",
   "item.divineprotection.phoenix_feather": "Phoenix Feather",
   "subtitles.divineprotection.phoenix_cry": "A phoenix cries",
   "ability.divineprotection.direction.south": "south",
@@ -47,5 +47,7 @@
   "ability.divineprotection.direction.north": "north",
   "ability.divineprotection.direction.northeast": "northeast",
   "ability.divineprotection.direction.east": "east",
-  "ability.divineprotection.direction.southeast": "southeast"
+  "ability.divineprotection.direction.southeast": "southeast",
+  "ability.divineprotection.explorer.blocks": "%s blocks",
+  "subtitles.divineprotection.parry": "An attack is parried"
 }
